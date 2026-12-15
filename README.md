@@ -4,7 +4,7 @@
 
 - 线上入口：https://mccree370-svg.github.io/photo-portfolio/
 - 仓库：https://github.com/mccree370-svg/photo-portfolio
-- 当前版本：v0.2.0（2026-12-15）
+- 当前版本：v0.3.0（2026-12-15）
 
 ## 目录结构
 
@@ -17,6 +17,7 @@
 | `sb22/` | h.lpz.best/sb22 | SB-22 闪光灯速查（单文件，外链 Nikon 官方 PDF） |
 | `taihu-ride/` | lpz.best | 环太湖骑行 · 顺时针一圈路书（单文件） |
 | `html-preview/` | h.lpz.best 根 | AI HTML 极速预览器（单文件，localStorage 本地保存） |
+| `hangzhou-self-drive/` | 本次整理 | 杭州周边自驾路线推荐路书（皖南川藏线 · 莫干山 · 安吉江南天池，单文件 HTML，冬季版） |
 
 > 原始打包文件位于会话工作目录 `_incoming/static-sites-2026-12-15.zip` 与 `_incoming/extracted/`，未纳入本仓库。
 
@@ -80,5 +81,6 @@ git push origin main
 
 ## 版本记录
 
+- **v0.3.0**（2026-12-15）：新增 `hangzhou-self-drive/` 杭州周边自驾路线推荐路书（皖南川藏线、莫干山、安吉江南天池三条主推路线 + 小众备选 + 冬季通用清单 + 出发前官方核查 + 资料来源，单文件 HTML、手机优先响应式），根索引「站点」区追加入口卡片。
 - **v0.2.0**（2026-12-15）：并入 5 个静态站点（film / metro-wc / sb22 / taihu-ride / html-preview），根页升级为站点索引。
 - **v0.1.0**（2026-12-15）：极简个人导航页首版（GitHub + h.lpz.best）。

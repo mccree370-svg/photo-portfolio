@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>杭州周边自驾路线推荐 · 冬季山路 / 竹海湖山路书</title>
+<meta name="description" content="杭州出发约两小时车程的三条冬季自驾路线：皖南川藏线、莫干山、安吉天荒坪江南天池，附每日行程、导航关键词、POI 信息卡、冬季清单与出发前核查提示。">
+<style>
+  :root{
+    --paper:#f3f0e7;
+    --surface:#fbf9f2;
+    --surface-2:#f6f2e8;
+    --ink:#2a2d25;
+    --ink-2:#585d52;
+    --muted:#8a8f82;
+    --line:#ddd5c4;
+    --line-soft:#e8e1d1;
+    --green:#55705f;
+    --green-deep:#3b5345;
+    --green-soft:#e7ece4;
+    --ochre:#b57e45;
+    --ochre-soft:#f3e7d6;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15.5px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:var(--green-deep);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 22px;
+    padding-bottom:calc(48px + env(safe-area-inset-bottom));
+  }
+
+  /* ============ 封面 ============ */
+  .hero{
+    padding:64px 0 36px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-eyebrow{
+    display:flex;align-items:center;gap:12px;
+    font-size:12px;letter-spacing:.28em;color:var(--green);
+    font-weight:600;margin-bottom:22px;
+  }
+  .hero-eyebrow::before{content:"";width:28px;height:1px;background:var(--ochre);}
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(28px,5.4vw,40px);
+    letter-spacing:.08em;
+    line-height:1.35;
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+  .hero .date{
+    font-size:13px;color:var(--muted);letter-spacing:.08em;margin-bottom:20px;
+  }
+  .hero .lede{
+    max-width:640px;
+    color:var(--ink-2);
+    font-size:15px;
+    line-height:1.9;
+  }
+  .hero-svg{display:block;width:100%;height:150px;margin-top:28px;}
+
+  /* ============ 通用区块 ============ */
+  section{padding:38px 0;}
+  section + section{border-top:1px solid var(--line-soft);}
+  .sec-head{margin-bottom:24px;}
+  .sec-num{
+    font-family:var(--serif);
+    font-size:13px;letter-spacing:.22em;color:var(--ochre);
+    display:flex;align-items:center;gap:10px;margin-bottom:10px;
+  }
+  .sec-num::after{content:"";flex:1;height:1px;background:var(--line-soft);}
+  .sec-head h2{
+    font-family:var(--serif);
+    font-size:clamp(20px,3.4vw,24px);
+    letter-spacing:.06em;font-weight:700;color:var(--ink);
+  }
+  .sec-head p{color:var(--ink-2);font-size:14px;margin-top:8px;max-width:640px;}
+
+  .note{
+    font-size:13px;color:var(--muted);
+    background:var(--surface-2);
+    border:1px dashed var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+    margin:16px 0;
+  }
+
+  /* ============ 总览表 ============ */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-size:14px;}
+  thead th{
+    font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:600;
+    text-align:left;padding:13px 14px;
+    border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap;
+  }
+  tbody td{padding:14px;vertical-align:top;border-bottom:1px solid var(--line-soft);color:var(--ink-2);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}
+  .route-name{font-family:var(--serif);}
+  .diff{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap;}
+  .diff-high{background:var(--ochre-soft);color:#8f5e2c;}
+  .diff-mid{background:var(--green-soft);color:var(--green-deep);}
+  .diff-low{background:var(--green-soft);color:var(--green);}
+
+  .mini-table{margin-top:22px;}
+  .mini-table table{min-width:560px;}
+  .mini-table thead th{background:var(--surface);}
+
+  /* ============ 路线卡片 ============ */
+  .route{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px 22px;
+    margin-bottom:26px;
+  }
+  .route-head{margin-bottom:18px;}
+  .route-index{
+    font-family:var(--serif);font-size:12px;letter-spacing:.24em;color:var(--ochre);margin-bottom:8px;
+  }
+  .route-head h3{
+    font-family:var(--serif);font-size:clamp(19px,3vw,22px);letter-spacing:.05em;
+    color:var(--ink);margin-bottom:12px;
+  }
+  .route-meta{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;
+    font-size:13.5px;color:var(--ink-2);margin-bottom:14px;
+  }
+  .route-meta b{color:var(--ink);font-weight:600;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-size:12px;color:var(--green-deep);background:var(--green-soft);
+    border-radius:999px;padding:4px 12px;letter-spacing:.04em;
+  }
+  .tag.ochre{background:var(--ochre-soft);color:#8f5e2c;}
+
+  .nav-key{
+    background:var(--surface-2);
+    border:1px solid var(--line-soft);
+    border-radius:12px;
+    padding:14px 16px;
+    margin:18px 0;
+  }
+  .nav-key .nav-title{
+    font-size:12px;letter-spacing:.18em;color:var(--green);font-weight:600;margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .nav-key ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;}
+  .nav-key li{
+    font-size:13px;color:var(--ink);
+    border:1px solid var(--line);background:var(--surface);
+    border-radius:8px;padding:5px 11px;
+  }
+
+  /* ============ 时间轴 ============ */
+  .day{margin-top:20px;}
+  .day-title{
+    font-family:var(--serif);font-size:16px;letter-spacing:.06em;color:var(--green-deep);
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .day-title .dot{width:8px;height:8px;border-radius:50%;background:var(--ochre);flex:none;}
+  .timeline{list-style:none;border-left:1px solid var(--line);padding-left:20px;}
+  .timeline li{position:relative;padding:0 0 18px;}
+  .timeline li:last-child{padding-bottom:0;}
+  .timeline li::before{
+    content:"";position:absolute;left:-25px;top:9px;width:9px;height:9px;
+    border-radius:50%;background:var(--surface);border:1.5px solid var(--green);
+  }
+  .t-time{font-size:12.5px;color:var(--muted);letter-spacing:.06em;margin-bottom:3px;}
+  .t-place{font-weight:600;color:var(--ink);font-size:14.5px;margin-bottom:4px;}
+  .t-desc{font-size:14px;color:var(--ink-2);}
+  .t-desc + .t-desc{margin-top:4px;}
+  .t-desc .sub{color:var(--muted);}
+
+  /* ============ POI 信息卡 ============ */
+  .poi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px;}
+  .poi{
+    border:1px solid var(--line);border-radius:12px;background:var(--surface);
+    padding:16px;
+  }
+  .poi-name{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);margin-bottom:10px;line-height:1.6;}
+  .poi dl{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:13px;}
+  .poi dt{color:var(--muted);}
+  .poi dd{color:var(--ink-2);}
+  .poi .fee{color:#8f5e2c;}
+  .poi .caveat{grid-column:1 / -1;font-size:12px;color:var(--muted);margin-top:6px;border-top:1px dashed var(--line-soft);padding-top:8px;}
+
+  /* ============ 提示块 ============ */
+  .tips{
+    margin-top:18px;border-radius:12px;padding:16px 18px;
+    background:#f5f1e8;border:1px solid var(--line-soft);
+  }
+  .tips h4{
+    font-size:13px;letter-spacing:.14em;color:var(--ochre);font-weight:600;margin-bottom:10px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .tips ul{list-style:none;}
+  .tips li{font-size:13.5px;color:var(--ink-2);padding:5px 0 5px 18px;position:relative;}
+  .tips li::before{content:"·";position:absolute;left:4px;color:var(--ochre);font-weight:700;}
+  .tips.photo{background:var(--green-soft);border-color:#d8e2d8;}
+  .tips.photo h4{color:var(--green-deep);}
+
+  /* ============ 小众备选 ============ */
+  .backup-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .backup{
+    border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;
+  }
+  .backup h3{font-family:var(--serif);font-size:16px;color:var(--ink);margin-bottom:4px;}
+  .backup .backup-meta{font-size:12.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.04em;}
+  .backup p{font-size:13.5px;color:var(--ink-2);}
+  .backup p + p{margin-top:8px;}
+  .backup .flag{
+    display:inline-block;font-size:11.5px;color:#8f5e2c;background:var(--ochre-soft);
+    border-radius:6px;padding:2px 9px;margin-bottom:10px;
+  }
+
+  /* ============ 冬季清单 ============ */
+  .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .check-card{
+    border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;
+  }
+  .check-card h3{
+    font-family:var(--serif);font-size:15.5px;color:var(--green-deep);margin-bottom:12px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .check-card ul{list-style:none;}
+  .check-card li{
+    font-size:13.5px;color:var(--ink-2);padding:5px 0 5px 22px;position:relative;
+  }
+  .check-card li::before{
+    content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;
+    border:1.5px solid var(--green);border-radius:2px;background:var(--surface);
+  }
+
+  /* ============ 官方核查 ============ */
+  .checklist-official{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .off-item{
+    border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px;
+  }
+  .off-item h3{font-size:14px;color:var(--ink);margin-bottom:8px;}
+  .off-item p{font-size:13px;color:var(--ink-2);}
+  .off-item .channel{color:var(--green-deep);}
+
+  /* ============ 来源 ============ */
+  .source-group{margin-bottom:18px;}
+  .source-group h3{font-size:13px;letter-spacing:.14em;color:var(--green);font-weight:600;margin-bottom:10px;}
+  .source-group ul{list-style:none;}
+  .source-group li{padding:6px 0;font-size:13.5px;word-break:break-all;}
+  .source-group a{color:var(--green-deep);}
+  .source-group a:hover{color:var(--ochre);}
+
+  /* ============ 页脚 ============ */
+  footer{padding:34px 0 8px;border-top:1px solid var(--line);margin-top:20px;}
+  .disclaimer{font-size:13px;color:var(--muted);line-height:1.9;max-width:680px;}
+  .back-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:var(--green-deep);}
+  .back-link:hover{text-decoration:underline;}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:720px){
+    body{font-size:15px;}
+    .wrap{padding:0 18px;padding-bottom:calc(40px + env(safe-area-inset-bottom));}
+    .hero{padding:44px 0 28px;}
+    .route-meta{grid-template-columns:1fr;gap:8px;}
+    .poi-grid,.backup-grid,.check-grid,.checklist-official{grid-template-columns:1fr;}
+    .route{padding:20px 18px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 封面 -->
+  <header class="hero">
+    <div class="hero-eyebrow">SELF-DRIVE ROAD NOTES · WINTER</div>
+    <h1>杭州周边自驾路线推荐</h1>
+    <div class="date">整理日期：2026-12-15</div>
+    <p class="lede">
+      杭州出发约两小时车程，精选三条冬季山路、竹海与湖山路线：跑山最强的皖南川藏线、距离最近的莫干山民国小镇与竹海、最轻松的安吉天荒坪盘山天池。每条路线附车程、门票与接驳、停车、摄影点位与冬季安全提示，供出发前对照规划；票价、管制与开放时间均以官方当日公示为准。
+    </p>
+    <svg class="hero-svg" viewBox="0 0 920 150" role="img" aria-label="山峦与蜿蜒公路简笔装饰">
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 120 L150 52 L250 96 L360 38 L480 100 L600 56 L720 104 L830 60 L920 112" stroke="#c9d3c6" stroke-width="1.5"/>
+        <path d="M40 132 L180 84 L300 118 L430 72 L560 122 L700 86 L860 128" stroke="#dde3d8" stroke-width="1.5"/>
+        <path d="M120 138 C260 118 340 138 460 118 S700 128 820 108" stroke="#b57e45" stroke-width="2" stroke-dasharray="7 9"/>
+        <circle cx="460" cy="118" r="4" fill="#b57e45"/>
+        <circle cx="820" cy="108" r="4" fill="#55705f"/>
+      </g>
+    </svg>
+  </header>
+
+  <!-- 一、路线总览 -->
+  <section id="overview">
+    <div class="sec-head">
+      <div class="sec-num">01 · OVERVIEW</div>
+      <h2>路线总览</h2>
+      <p>三条主推路线按驾驶强度与距离递进排列；表格在窄屏下可左右滑动查看。</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>路线</th>
+            <th>建议天数</th>
+            <th>杭州出发车程</th>
+            <th>驾驶难度</th>
+            <th>核心看点</th>
+            <th>适合人群</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="route-name">皖南川藏线<br>（宁国—泾县）</span></td>
+            <td>2 天 1 晚</td>
+            <td>杭州到宁国约 2h（媒体口径），至青龙乡东入口另需一段</td>
+            <td><span class="diff diff-high">高 · 连续发卡弯</span></td>
+            <td>桃岭六道弯、青龙湾湖山、储家滩晨雾、冬雾湖景</td>
+            <td>跑山爱好者、山路摄影出行</td>
+          </tr>
+          <tr>
+            <td><span class="route-name">莫干山<br>（湖州德清）</span></td>
+            <td>1–2 天</td>
+            <td>约 1–1.5h</td>
+            <td><span class="diff diff-mid">中 · 乡村山路弯多</span></td>
+            <td>民国小镇庾村、竹海、别墅群、旭光台云雾</td>
+            <td>家庭短途、人文纪实、慢节奏休闲</td>
+          </tr>
+          <tr>
+            <td><span class="route-name">安吉<br>（天荒坪 / 江南天池）</span></td>
+            <td>1–2 天</td>
+            <td>约 1.5h，至山顶江南天池约 2h（媒体口径，以导航为准）</td>
+            <td><span class="diff diff-low">低–中 · 盘山较温和</span></td>
+            <td>浙北山水线盘山、天池日落、竹海、温泉与滑雪（另购）</td>
+            <td>轻松自驾、亲子休闲、观山看水</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll mini-table">
+      <table>
+        <thead>
+          <tr>
+            <th>区域</th>
+            <th>备选路线</th>
+            <th>参考车程</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>临安</td><td>天目山—太湖源—指南村</td><td>约 1.5h</td><td>出发前再查；季节换乘与票价以现场为准</td></tr>
+          <tr><td>桐庐</td><td>富春江—深澳 / 荻浦—马岭古道</td><td>约 1.5h</td><td>平缓徒步、古村扫街，出发前再查</td></tr>
+          <tr><td>建德</td><td>新安江—新叶古村—梅城</td><td>约 2h</td><td>晨雾江景，可与淳安环湖组合，出发前再查</td></tr>
+          <tr><td>淳安</td><td>千岛湖淳杨线 / 淳开线—芹川古村</td><td>约 2.5h</td><td>距离最远，建议两天一夜，出发前再查</td></tr>
+          <tr><td>更冷门</td><td>嵊州崇仁古镇、诸暨斯宅千柱屋</td><td>约 1.5–2h</td><td>年代感大宅与古镇，需另行核实开放情况</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 二、主推一 -->
+  <section id="route-1">
+    <div class="sec-head">
+      <div class="sec-num">02 · ROUTE 01</div>
+      <h2>皖南川藏线（宁国—泾县）· 2 天 1 晚 · 跑山最强</h2>
+    </div>
+
+    <article class="route">
+      <div class="route-head">
+        <div class="route-index">ROUTE A</div>
+        <h3>青龙乡 → 储家滩 → 青龙湾 → 桃岭六道弯 → 蔡村镇</h3>
+        <div class="route-meta">
+          <div><b>建议天数：</b>2 天 1 晚</div>
+          <div><b>杭州出发车程：</b>杭州到宁国约 2h（媒体口径）；返程约 3h</div>
+          <div><b>驾驶难度：</b>高；桃岭六道弯连续发卡弯，垂直落差约 600m，最高海拔约 800m</div>
+          <div><b>公路费用：</b>精华段约 120km，公路免费；游船、红杉林、古镇等单点另收费</div>
+        </div>
+        <div class="tags">
+          <span class="tag">盘山公路</span>
+          <span class="tag">晨雾湖面</span>
+          <span class="tag ochre">冬雾湖山</span>
+          <span class="tag">山路摄影</span>
+        </div>
+      </div>
+
+      <div class="nav-key">
+        <div class="nav-title">导航关键词（地图 App 直接搜索 POI 名称）</div>
+        <ul>
+          <li>青龙湾原生态旅游度假区</li>
+          <li>皖南川藏线六道湾</li>
+          <li>皖南川藏线青龙湾观湖驿站</li>
+          <li>储家滩</li>
+          <li>西津野渡</li>
+          <li>方塘乡红杉林</li>
+          <li>板桥村</li>
+          <li>苏红村</li>
+          <li>水墨汀溪</li>
+          <li>月亮湾</li>
+          <li>蔡村镇</li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <div class="day-title"><span class="dot"></span>Day 1 · 杭州 → 青龙乡 → 青龙湾 → 板桥村入住</div>
+        <ul class="timeline">
+          <li>
+            <div class="t-time">上午 · 出发</div>
+            <div class="t-place">杭州 → 宁国青龙乡（东入口）</div>
+            <div class="t-desc">推荐东进西出；杭州到宁国约 2h（媒体口径），抵达青龙乡东入口另需一段车程，里程与用时以当日导航为准。</div>
+          </li>
+          <li>
+            <div class="t-time">上午 · 停靠</div>
+            <div class="t-place">储家滩 / 西津野渡</div>
+            <div class="t-desc">晨雾水面取景点，沿岸民宿密集；冬季清晨雾感较好，水面与倒影需配合当日天气。</div>
+          </li>
+          <li>
+            <div class="t-time">午后 · 停靠</div>
+            <div class="t-place">青龙湾（游船 / 观湖驿站俯瞰）</div>
+            <div class="t-desc">可乘游船游湖，或在观湖驿站高处俯瞰湖面；游船费用为单点另购，以当日官方公示为准。</div>
+          </li>
+          <li>
+            <div class="t-time">傍晚 · 停靠</div>
+            <div class="t-place">方塘乡红杉林</div>
+            <div class="t-desc">红杉林最佳观赏期约 11 月中下旬至 12 月初；12 月 15 日前后大概率已过峰值，冬季以冬雾、湖山与林缘氛围为主。</div>
+          </li>
+          <li>
+            <div class="t-time">晚间 · 住宿</div>
+            <div class="t-place">住板桥村（居中，靠近桃岭段）</div>
+            <div class="t-desc">选板桥村民宿便于次日清晨上桃岭；餐饮以民宿与村内小店为主，冬季部分餐馆营业情况需提前电话确认。</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <div class="day-title"><span class="dot"></span>Day 2 · 板桥 → 桃岭六道弯 → 汀溪 → 蔡村出 → 返程</div>
+        <ul class="timeline">
+          <li>
+            <div class="t-time">清晨 · 出发</div>
+            <div class="t-place">板桥村 → 桃岭六道弯</div>
+            <div class="t-desc">尽量早出发避堵；连续发卡弯在观景台停车拍照，弯中不超车、不刹车。</div>
+          </li>
+          <li>
+            <div class="t-time">上午 · 停靠</div>
+            <div class="t-place">苏红村 → 汀溪 / 水墨汀溪</div>
+            <div class="t-desc">沿溪山景平缓段，可短暂停车休息用餐；溪水与村落景致冬季清淡，适合慢驾浏览。</div>
+          </li>
+          <li>
+            <div class="t-time">午后 · 驶出</div>
+            <div class="t-place">月亮湾 → 蔡村镇出</div>
+            <div class="t-desc">由蔡村镇方向驶出主线，返程杭州约 3h；可外延查济古镇、桃花潭，两处为收费景点，票价以当日公示为准。</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="poi-grid">
+        <div class="poi">
+          <div class="poi-name">青龙湾原生态旅游度假区</div>
+          <dl>
+            <dt>地址</dt><dd>安徽宣城宁国市竹峰街道桥头铺村周塘码头</dd>
+            <dt>开放时间</dt><dd>08:00–17:00（16:30 停止入园为攻略口径，以当日为准）</dd>
+            <dt>评分</dt><dd>4.4</dd>
+            <dt>费用</dt><dd class="fee">游船基准票价约 80 元 / 人次（政府水路客运名录口径）；航线与冬季班次以码头当日公示为准</dd>
+            <dd class="caveat">历史班次工作日约 2 班、周末约 4 班，冬季是否缩减未获最新公示，建议出行前电话向码头 / 景区确认当日发船时间；2026-11-10 至 12-31 18 周岁以下青少年游船 / 快艇 / 竹筏半价（宁国文旅官方微博口径，以当日活动为准）。时间与票价以当日官方公示为准。</dd>
+          </dl>
+        </div>
+        <div class="poi">
+          <div class="poi-name">皖南川藏线六道湾</div>
+          <dl>
+            <dt>地址</dt><dd>安徽宣城泾县</dd>
+            <dt>开放时间</dt><dd>全天开放</dd>
+            <dt>评分</dt><dd>4.9</dd>
+            <dt>费用</dt><dd class="fee">公路免费；周边单点消费另计</dd>
+            <dd class="caveat">开放与管制情况以当日官方公示为准。</dd>
+          </dl>
+        </div>
+        <div class="poi">
+          <div class="poi-name">皖南川藏线青龙湾观湖驿站</div>
+          <dl>
+            <dt>地址</dt><dd>宁国市青龙乡龙阁村</dd>
+            <dt>开放时间</dt><dd>全天开放</dd>
+            <dt>评分</dt><dd>4.9</dd>
+            <dt>配套</dt><dd class="fee">设有咖啡观景台</dd>
+            <dd class="caveat">营业与开放情况以当日官方公示为准。</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="tips">
+        <h4>避坑与安全提示</h4>
+        <ul>
+          <li>周末、节假日桃岭段容易拥堵，尽量安排工作日，或早 7–8 点进山。</li>
+          <li>弯中不超车、不刹车；拍照一律停入观景台或宽直停车区域，勿占道停车。</li>
+          <li>泾县段沿线设约 40 处标准化停车区、2600 余个机动车车位、17 处观景平台（人民网安徽频道 2026-07 综述；冬季实时路况以当日为准）；弯道拍照请停入观景台或停车区，勿在弯道停车。</li>
+          <li>连续发卡弯落差大，新手慎入；雨雪、霜冰天气优先放弃盘山段。</li>
+          <li>青龙湾游船、红杉林、查济古镇、桃花潭等单点另收费，不含在免费公路内。</li>
+          <li>季节管制参考：宁国段 2026-11-20 至 12-13 曾因红杉林观赏期临时管制，该窗口已结束；管制对象为黄牌货车、低速载货汽车、三轮汽车（每日 8:00–22:00 禁行）与 20 座以上大型客车（全天禁行），私家小客车不在限行名单。节假日或晴好峰值车流时，景区外围仍可能远端分流、劝返，需服从现场交警指挥；截至 2026-12-15 未检索到 12 月中旬新的管制通告，出发前仍需查看「宣城交警」「宁国交警」发布的最新路况。</li>
+        </ul>
+      </div>
+
+      <div class="tips photo">
+        <h4>摄影点位与光线</h4>
+        <ul>
+          <li>储家滩：清晨水面晨雾与倒影，清晨光线最佳。</li>
+          <li>青龙湾：阴天湖面层次柔和，适合低饱和灰绿雾感画面。</li>
+          <li>桃岭六道弯：观景台俯瞰连续发卡弯；早晚侧光勾勒山路轮廓。</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 三、主推二 -->
+  <section id="route-2">
+    <div class="sec-head">
+      <div class="sec-num">03 · ROUTE 02</div>
+      <h2>莫干山（湖州德清）· 1–2 天 · 最近 · 民国小镇 + 竹海</h2>
+    </div>
+
+    <article class="route">
+      <div class="route-head">
+        <div class="route-index">ROUTE B</div>
+        <h3>庾村文化市集 → 集散中心换乘 → 剑池 → 旭光台 → 竹海村落</h3>
+        <div class="route-meta">
+          <div><b>建议天数：</b>1–2 天</div>
+          <div><b>杭州出发车程：</b>约 1–1.5h</div>
+          <div><b>驾驶难度：</b>中；庾村至劳岭、仙潭、后坞乡村山路弯多，冬季清晨背阴路段可能结霜</div>
+          <div><b>核心准入：</b>08:00–17:30 私家车不能开进核心景区（2018-11-30 起施行），需在集散中心停车换乘景区大巴</div>
+        </div>
+        <div class="tags">
+          <span class="tag">民国小镇</span>
+          <span class="tag">竹海</span>
+          <span class="tag">人文纪实</span>
+          <span class="tag ochre">轻松短途</span>
+        </div>
+      </div>
+
+      <div class="nav-key">
+        <div class="nav-title">导航关键词（地图 App 直接搜索 POI 名称）</div>
+        <ul>
+          <li>莫干山风景区</li>
+          <li>庾村文化市集</li>
+          <li>莫干山旅游集散中心</li>
+          <li>剑池</li>
+          <li>芦花荡公园</li>
+          <li>武陵村</li>
+          <li>旭光台</li>
+          <li>滴翠潭</li>
+          <li>劳岭</li>
+          <li>仙潭</li>
+          <li>后坞</li>
+        </ul>
+      </div>
+
+      <div class="note">
+        <b>门票与接驳参考（价格一律以莫干山景区当日官方公示为准）：</b>换乘规则有官方 / 媒体依据：08:00–17:30 私家车不得进入核心景区，在集散中心停车换乘景区大巴，往返接驳约 35 元 / 人，单程约 15 分钟（2018-11-30 起施行）。门票分淡 / 平 / 旺季定价（攻略口径：现场约 50 / 80 / 100 元，线上提前购通常更低，门票 3 日有效；另有约 70 元等不同口径）；门票 + 景交联票、团购价同样为攻略口径，未能在官方售票渠道直达核实，不得视为确定价格。自驾进山旺季 / 节假日可能需线上实名预约（攻略口径为提前 7 天、早 8 点放号）；官方公众号名称在来源间不一致（有「莫干山旅游」与「浙江莫干山」两种说法），请以莫干山景区官方公众号 / 小程序最新通知为准；未约到名额请在集散中心换乘，不要硬闯。例外情况：预订山上景区内住宿并提前将车牌报民宿登记，可能可直接开车上山，须让民宿书面确认放行规则与时段。
+      </div>
+
+      <div class="day">
+        <div class="day-title"><span class="dot"></span>Day 1 · 杭州 → 庾村文化市集 → 山下村落入住</div>
+        <ul class="timeline">
+          <li>
+            <div class="t-time">上午 · 出发</div>
+            <div class="t-place">杭州 → 庾村（集散中心旁）</div>
+            <div class="t-desc">车程约 1–1.5h；先到庾村文化市集周边停车，步行逛老车站、钟楼、梧桐街道与咖啡馆。</div>
+          </li>
+          <li>
+            <div class="t-time">午后 · 停靠</div>
+            <div class="t-place">庾村文化市集（免费）</div>
+            <div class="t-desc">街区免费开放、无大门票，民国老街、钟楼广场与文创街区可步行游览，个别室内展馆另行收费；人文纪实素材集中，市集内店铺营业时间以现场为准。</div>
+          </li>
+          <li>
+            <div class="t-time">晚间 · 住宿</div>
+            <div class="t-place">住庾村 / 劳岭 / 仙潭一带</div>
+            <div class="t-desc">山下村落民宿选择多；次日由集散中心换乘上山，停车费用与车位情况以现场公示为准。</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <div class="day-title"><span class="dot"></span>Day 2 · 集散中心换乘上山 → 剑池 → 别墅群 → 旭光台 → 返程</div>
+        <ul class="timeline">
+          <li>
+            <div class="t-time">上午 · 上山</div>
+            <div class="t-place">集散中心换乘景区大巴 → 剑池</div>
+            <div class="t-desc">剑池瀑布石阶往返约 1h；石阶冬季可能潮湿，注意脚下防滑。</div>
+          </li>
+          <li>
+            <div class="t-time">上午至午后 · 停靠</div>
+            <div class="t-place">芦花荡公园 → 武陵村别墅群</div>
+            <div class="t-desc">公园平缓步道与民国别墅建筑群，建筑与庭院细节可慢走浏览。</div>
+          </li>
+          <li>
+            <div class="t-time">午后 · 观景</div>
+            <div class="t-place">旭光台（俯瞰竹海）→ 滴翠潭</div>
+            <div class="t-desc">旭光台为俯瞰竹海点位，日出日落时段光线较好；随后经滴翠潭下山换乘返程。</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="poi-grid">
+        <div class="poi">
+          <div class="poi-name">莫干山风景区</div>
+          <dl>
+            <dt>地址</dt><dd>浙江湖州德清县黄郛东路 368 号</dd>
+            <dt>开放时间</dt><dd>08:30–16:00，16:00 停止入园</dd>
+            <dt>评分</dt><dd>4.7</dd>
+            <dt>费用</dt><dd class="fee">门票、联票与景交价格均为攻略口径，以景区当日官方公示为准</dd>
+            <dd class="caveat">票价、开放与预约规则以当日官方公示为准。</dd>
+          </dl>
+        </div>
+        <div class="poi">
+          <div class="poi-name">庾村文化市集</div>
+          <dl>
+            <dt>地址</dt><dd>德清县莫干山镇庾村黄郛西路 48 号</dd>
+            <dt>开放时间</dt><dd>全天开放（店铺营业时间以现场为准）</dd>
+            <dt>评分</dt><dd>4.2</dd>
+            <dt>费用</dt><dd class="fee">街区免费开放、无大门票；个别室内展馆另行收费，店铺消费另计</dd>
+            <dd class="caveat">开放与收费情况以当日官方公示为准。</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="tips">
+        <h4>避坑与安全提示</h4>
+        <ul>
+          <li>08:00–17:30 私家车不能进入核心景区，务必在集散中心停车换乘；不要尝试绕行上山。</li>
+          <li>庾村至劳岭、仙潭、后坞乡村山路弯多，冬季清晨背阴路面可能结霜；部分路段有时段限制，查看「浙江莫干山」公众号与现场指示标志，慢开、勿在弯中刹车。</li>
+          <li>核心区民宿商业化程度较高，人文纪实重心可放在庾村老车站与民国建筑、劳岭 / 仙潭 / 后坞村落与竹海小路。</li>
+          <li>上山名额、接驳车位与联票价格随季节浮动，出发前通过官方公众号 / 小程序核对当日规则。</li>
+        </ul>
+      </div>
+
+      <div class="tips photo">
+        <h4>摄影点位与光线</h4>
+        <ul>
+          <li>庾村老车站、民国建筑街区：适合日间人文纪实扫街。</li>
+          <li>劳岭、仙潭、后坞村落与竹海小路：村道与竹林层次，阴天柔和散射光即可。</li>
+          <li>旭光台：清晨云雾或傍晚竹海轮廓；阴雨天竹海雾气最出片。</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 四、主推三 -->
+  <section id="route-3">
+    <div class="sec-head">
+      <div class="sec-num">04 · ROUTE 03</div>
+      <h2>安吉（天荒坪 / 江南天池）· 1–2 天 · 最轻松盘山 + 竹海 + 温泉</h2>
+    </div>
+
+    <article class="route">
+      <div class="route-head">
+        <div class="route-index">ROUTE C</div>
+        <h3>余村 → 浙北山水线 → 江南天池 · 盘山观景与山顶日落</h3>
+        <div class="route-meta">
+          <div><b>建议天数：</b>1–2 天（当天往返或两天一夜均可）</div>
+          <div><b>杭州出发车程：</b>约 1.5h；至天荒坪 / 江南天池山顶约 2h（媒体口径，以导航为准）</div>
+          <div><b>驾驶难度：</b>低–中；盘山段有隧道、近 90° 急弯、双向两车道、限速约 30，配有诱导标、凸面镜与减速标线，路况比皖南段温和</div>
+          <div><b>山水线：</b>浙北山水线全长 24.9km，串联余村与江南天池（海拔 928m，天荒坪抽水蓄能上水库）</div>
+        </div>
+        <div class="tags">
+          <span class="tag">盘山公路</span>
+          <span class="tag">竹海</span>
+          <span class="tag ochre">天池日落</span>
+          <span class="tag">温泉 / 滑雪（另购）</span>
+        </div>
+      </div>
+
+      <div class="nav-key">
+        <div class="nav-title">导航关键词（地图 App 直接搜索 POI 名称）</div>
+        <ul>
+          <li>安吉江南天池景区</li>
+          <li>余村</li>
+          <li>浙北山水线</li>
+          <li>藏龙百瀑</li>
+          <li>中国大竹海</li>
+          <li>天荒坪镇</li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <div class="day-title"><span class="dot"></span>当天往返方案 · 余村 → 浙北山水线 → 天池日落 → 返程</div>
+        <ul class="timeline">
+          <li>
+            <div class="t-time">上午 · 出发</div>
+            <div class="t-place">杭州 → 余村</div>
+            <div class="t-desc">余村为免费村庄景区、无需预约；观光车约 10 元 / 人（攻略口径，以现场为准；另有约 18 元口径），展厅周一闭馆；可参观矿山遗址与绿道，安排午间停留。</div>
+          </li>
+          <li>
+            <div class="t-time">午后 · 盘山</div>
+            <div class="t-place">浙北山水线 → 江南天池</div>
+            <div class="t-desc">沿山水线盘山而上，隧道与急弯处控速；江南天池为天荒坪抽水蓄能上水库，傍晚可看山顶日落；日间开放约 07:30–17:00（停止入园约 17:00；另有 09:00–17:00 口径），以景区当日公示为准。</div>
+          </li>
+          <li>
+            <div class="t-time">傍晚 · 返程</div>
+            <div class="t-place">天池下山 → 杭州</div>
+            <div class="t-desc">预留充足下山时间，避免夜间走山路；山路冬季可能积雪结冰，见冬季清单。</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="day">
+        <div class="day-title"><span class="dot"></span>两天一夜方案</div>
+        <ul class="timeline">
+          <li>
+            <div class="t-time">Day 1 · 午后至傍晚</div>
+            <div class="t-place">余村 → 藏龙百瀑 或 中国大竹海 → 住天荒坪 / 天池山顶民宿</div>
+            <div class="t-desc">藏龙百瀑冬季（约 12/1–次年 2/28）约 08:00–16:00、15:30 停止入园（OTA 景区页口径，以景区当天披露为准），票价攻略口径约 45–60 元；中国大竹海约 50–58 元、约 16:30 停园（攻略口径）；两处票价与时间以当日官方公示为准。</div>
+          </li>
+          <li>
+            <div class="t-time">Day 2 · 清晨至午后</div>
+            <div class="t-place">清晨天池与盘山 → 可选滑雪 / 高山汤泉 → 返程</div>
+            <div class="t-desc">滑雪与汤泉为另购项目；截至 2026-12-15 未检索到 2026–27 雪季官方开板通告，滑雪场通常于 12 月下旬至次年 3 月运营，当日是否开放以景区官网 / 公众号为准（OTA 页有「即将恢复营业」提示，非官方公告）；山顶民宿停车与供暖情况预订时确认。</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="poi-grid">
+        <div class="poi">
+          <div class="poi-name">安吉江南天池景区</div>
+          <dl>
+            <dt>地址</dt><dd>浙江湖州安吉县天荒坪镇上水库</dd>
+            <dt>开放时间</dt><dd>日间约 07:30–17:00（停止入园约 17:00；另有 09:00–17:00 口径），以景区当日公示为准</dd>
+            <dt>评分</dt><dd>4.6</dd>
+            <dt>费用</dt><dd class="fee">大门票原价约 80 元、官网优惠约 60 元；售票处约 8:00–20:00、滑雪场约 12:00–20:00、温泉约 10:00–22:00（周末节假日可能延长），均以当日为准</dd>
+            <dd class="caveat">票价、开放时间与套餐以当日官方公示为准；滑雪、温泉项目当日是否开放以官方公告为准。</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="tips">
+        <h4>费用与冬季安全提示</h4>
+        <ul>
+          <li>江南天池大门票原价约 80 元、官网优惠约 60 元；滑雪、汤泉另购。滑雪票按时长分档（攻略口径平日 1h 约 130 元、周末约 200 元），雪具押金约 500 元 / 人；截至 2026-12-15 未检索到 2026–27 雪季官方开板通告，当日是否开放以景区官网 / 公众号为准。</li>
+          <li>整理当日（2026-12-15）安吉县气象台曾发布道路结冰黄色预警，点名天荒坪镇、上墅乡、山川乡等山区道路及桥梁可能结冰；官方未检索到强制佩戴防滑链的通告。建议自备防滑链、低速慢行，避免雨天雾天上山；出发前查看安吉气象与交警路况预警。</li>
+          <li>山顶比山下低 6–9℃，携带防风外套与保暖衣物；雾霜路段减速、保持车距。</li>
+          <li>云上草原偏网红项目，且需索道加接驳；冬季雪场未开板时不必专程前往；偏好安静山路可优先「浙北山水线 + 天池」一线。</li>
+        </ul>
+      </div>
+
+      <div class="tips photo">
+        <h4>摄影点位与光线</h4>
+        <ul>
+          <li>盘山发卡弯：观景或宽直路段停车记录山路线条，弯内不得停车。</li>
+          <li>山顶天池：清晨雾气与傍晚日落水面反光；阴雨天云雾有氛围，但需以控速为先。</li>
+          <li>沿途竹海：道路两侧竹林与村落，散射光下层次柔和。</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- 五、小众备选 -->
+  <section id="backup">
+    <div class="sec-head">
+      <div class="sec-num">05 · ALTERNATIVES</div>
+      <h2>小众备选路线</h2>
+      <p>以下路线未逐一核实时效，票价、营业时间与换乘规则出发前再查；不编造票价与开放时间，现场情况以官方与公示为准。</p>
+    </div>
+    <div class="backup-grid">
+      <div class="backup">
+        <span class="flag">出发前再查</span>
+        <h3>临安 · 天目山—太湖源—指南村</h3>
+        <div class="backup-meta">参考车程约 1.5h</div>
+        <p>高后线「天目叠翠 · 耕织原乡」约 26km，串联太湖源、於潜、天目山一带。</p>
+        <p>指南村为高山古村，古村本身免费；红叶旺季周末车位饱和后，私家车可能需停山下游客中心换乘景交（往返约 20 元 / 人为 OTA 笔记口径，无政府通告，以现场交警疏导为准）。</p>
+        <p>赏秋峰值约 11 月中至 12 月初；12 月中银杏可能已落，古村、梯田与冬雾仍可拍摄。天目山大树王国另收费。</p>
+      </div>
+      <div class="backup">
+        <span class="flag">出发前再查</span>
+        <h3>桐庐 · 富春江—深澳 / 荻浦—马岭古道</h3>
+        <div class="backup-meta">参考车程约 1.5h</div>
+        <p>深澳古村明清水系老街、荻浦古村；芦茨村与马岭古道为平缓徒步段，另有戴家山畲族村。</p>
+        <p>富春江阴天有水墨质感，适合慢驾扫街与短途徒步。</p>
+      </div>
+      <div class="backup">
+        <span class="flag">出发前再查</span>
+        <h3>建德 · 新安江—新叶古村—梅城</h3>
+        <div class="backup-meta">参考车程约 2h</div>
+        <p>下涯新安江清晨江雾（冬季需早起并查看天气）；新叶村为明清徽派建筑群（收费）；梅城严州古城免费或部分收费。</p>
+        <p>可与淳安千岛湖环湖路线组合安排。</p>
+      </div>
+      <div class="backup">
+        <span class="flag">出发前再查</span>
+        <h3>淳安 · 千岛湖淳杨线 / 淳开线—芹川古村</h3>
+        <div class="backup-meta">参考车程约 2.5h</div>
+        <p>环湖公路适合自驾与骑行；芹川古村免费开放、无大门票（村口停车场另计停车费，以现场为准），村落相对安静。</p>
+        <p>冬季湖面清冷、游客较少；距离最远，建议安排两天一夜。</p>
+      </div>
+      <div class="backup">
+        <span class="flag">需另行核实</span>
+        <h3>更冷门 · 嵊州崇仁古镇 · 诸暨斯宅千柱屋</h3>
+        <div class="backup-meta">参考车程约 1.5–2h</div>
+        <p>年代感大宅与古镇聚落，建筑外观适合人文走访；开放情况、停车与门票需出发前另行核实。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六、冬季通用清单 -->
+  <section id="winter-checklist">
+    <div class="sec-head">
+      <div class="sec-num">06 · WINTER CHECKLIST</div>
+      <h2>12 月冬季通用清单</h2>
+      <p>山区比杭州低 5–10℃，盘山路段清晨易结霜、背阴处易结冰；出发前逐项核对。</p>
+    </div>
+    <div class="check-grid">
+      <div class="check-card">
+        <h3>车辆检查</h3>
+        <ul>
+          <li>防滑链（备用，霜雪结冰路段按需使用）</li>
+          <li>玻璃水防冻标号，保证除霜除雾视线</li>
+          <li>胎压与胎面磨损，山路抓地力优先</li>
+          <li>油量充足；新能源车辆确认电量与充电规划</li>
+          <li>检查刹车、车灯、雨刮与暖风工作状态</li>
+        </ul>
+      </div>
+      <div class="check-card">
+        <h3>随身装备</h3>
+        <ul>
+          <li>保暖衣物、防风外套（山顶与观景台风大）</li>
+          <li>手套、帽子等保暖配件</li>
+          <li>手电或应急照明设备</li>
+          <li>充电宝，保证手机导航与联系畅通</li>
+          <li>饮用水与随身食物；常用药品按需携带</li>
+        </ul>
+      </div>
+      <div class="check-card">
+        <h3>山路驾驶</h3>
+        <ul>
+          <li>尽量早出发，预留白天通行时间</li>
+          <li>避免夜间走山路，下山不赶时间</li>
+          <li>弯中不超车、不刹车，入弯前减速控速</li>
+          <li>雾、霜、结冰路段进一步降低车速</li>
+          <li>与前车保持足够安全车距，不占道停车</li>
+        </ul>
+      </div>
+      <div class="check-card">
+        <h3>时间与预约</h3>
+        <ul>
+          <li>冬季约 17:00 天黑，提前规划下山时段</li>
+          <li>预留下山与返程缓冲，不在山上拖到傍晚</li>
+          <li>周末、节假日尽量安排工作日，或早 7–8 点进山</li>
+          <li>通过景区公众号 / 小程序预约门票与进山名额</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 七、出发前官方核查 -->
+  <section id="official-check">
+    <div class="sec-head">
+      <div class="sec-num">07 · BEFORE YOU GO</div>
+      <h2>出发前官方核查清单</h2>
+      <p>下列渠道名称用于检索核对；所有管制、名额、票价、开放时间与路况，以官方当日公示为准。</p>
+    </div>
+    <div class="checklist-official">
+      <div class="off-item">
+        <h3>当地交警路况</h3>
+        <p><span class="channel">宣城交警 / 宁国交警</span>（皖南川藏线管制、分流、结冰封路）；<span class="channel">德清交警 / 浙江莫干山</span>（莫干山进山与乡村山路提示）；<span class="channel">安吉交警</span>（天荒坪盘山积雪结冰路况）。以官方当日发布为准。</p>
+      </div>
+      <div class="off-item">
+        <h3>景区官方公众号 / 小程序</h3>
+        <p>核对各景区预约入口、进山名额、接驳安排与开放时段；莫干山官方公众号 / 小程序名称在来源间存在不同说法，请以景区官方最新通知为准；未约到名额请在集散中心换乘，不要硬闯。名额投放规则随季节调整，以官方当日公示为准。</p>
+      </div>
+      <div class="off-item">
+        <h3>票价与接驳费用</h3>
+        <p>门票、景交大巴、游船、观光车、滑雪与汤泉等费用，按当日官方公告与现场公示核对；线上提前购票的优惠规则以购票页面为准。</p>
+      </div>
+      <div class="off-item">
+        <h3>天气与路面条件</h3>
+        <p>查看山区气温、雾、霜、降雪与结冰预报；确认隧道、弯道与背阴路段状况；防滑链适用性与安装方式提前熟悉。以官方当日气象与路况公示为准。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 八、资料来源 -->
+  <section id="sources">
+    <div class="sec-head">
+      <div class="sec-num">08 · SOURCES</div>
+      <h2>资料来源</h2>
+      <p>以下链接为路线信息参考来源，点击可在新标签页打开；页面内容整理于 2026-12-15，时效以官方最新发布为准。</p>
+    </div>
+
+    <div class="source-group">
+      <h3>主推一 · 皖南川藏线</h3>
+      <ul>
+        <li><a href="https://travelnews.qunar.com/qa_strategy/xuancheng-wannan-chuanzang-line-self-driving-travel-guide" target="_blank" rel="noopener noreferrer">https://travelnews.qunar.com/qa_strategy/xuancheng-wannan-chuanzang-line-self-driving-travel-guide</a></li>
+        <li><a href="http://ah.people.com.cn/n2/2026/0724/c374164-41648851.html" target="_blank" rel="noopener noreferrer">http://ah.people.com.cn/n2/2026/0724/c374164-41648851.html</a></li>
+        <li><a href="https://www.sina.cn/news/detail/5292692130759531.html" target="_blank" rel="noopener noreferrer">https://www.sina.cn/news/detail/5292692130759531.html</a></li>
+        <li><a href="https://www.xuancheng.gov.cn/OpennessContent/show/3454550.html" target="_blank" rel="noopener noreferrer">https://www.xuancheng.gov.cn/OpennessContent/show/3454550.html</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3>主推二 · 莫干山</h3>
+      <ul>
+        <li><a href="https://www.visitmoganshan.com/moganshan/scenic-area" target="_blank" rel="noopener noreferrer">https://www.visitmoganshan.com/moganshan/scenic-area</a></li>
+        <li><a href="https://www.sina.cn/news/article/comos_nizcvvf6988095.html" target="_blank" rel="noopener noreferrer">https://www.sina.cn/news/article/comos_nizcvvf6988095.html</a></li>
+        <li><a href="https://m.weibo.cn/detail/5348175426618813" target="_blank" rel="noopener noreferrer">https://m.weibo.cn/detail/5348175426618813</a></li>
+        <li><a href="https://travelnews.qunar.com/qa_strategy/deqing-moganshan-yucun-xuguangtai-avoid-pitfall-travel-guide" target="_blank" rel="noopener noreferrer">https://travelnews.qunar.com/qa_strategy/deqing-moganshan-yucun-xuguangtai-avoid-pitfall-travel-guide</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3>主推三 · 安吉天荒坪 / 江南天池</h3>
+      <ul>
+        <li><a href="https://you.ctrip.com/asks/anji686/10883231.html" target="_blank" rel="noopener noreferrer">https://you.ctrip.com/asks/anji686/10883231.html</a></li>
+        <li><a href="https://travelnews.qunar.com/qa_strategy/anji-weekend-travel-guide" target="_blank" rel="noopener noreferrer">https://travelnews.qunar.com/qa_strategy/anji-weekend-travel-guide</a></li>
+        <li><a href="http://www.jntianchi.com/order/" target="_blank" rel="noopener noreferrer">http://www.jntianchi.com/order/</a></li>
+        <li><a href="https://m.sohu.com/a/1108095620_570150/" target="_blank" rel="noopener noreferrer">https://m.sohu.com/a/1108095620_570150/</a></li>
+        <li><a href="https://www.anji.gov.cn/xxgk/bmxxgk/xwtlyj/fdzdgknr/zdlyxxgk/ly/ggfw/art/2026/art_66f1b94627de49e0aa88905a18e689c3.html" target="_blank" rel="noopener noreferrer">https://www.anji.gov.cn/xxgk/bmxxgk/xwtlyj/fdzdgknr/zdlyxxgk/ly/ggfw/art/2026/art_66f1b94627de49e0aa88905a18e689c3.html</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3>小众备选</h3>
+      <ul>
+        <li><a href="https://new.qq.com/rain/a/20250122A092G500" target="_blank" rel="noopener noreferrer">https://new.qq.com/rain/a/20250122A092G500</a></li>
+        <li><a href="https://m.thepaper.cn/newsDetail_forward_32194186" target="_blank" rel="noopener noreferrer">https://m.thepaper.cn/newsDetail_forward_32194186</a></li>
+        <li><a href="https://m.ctrip.com/webapp/you/community/detail?articleId=410887128&hidePublishButton=true&hideTitle=true&allianceid=7144873&sid=263483165" target="_blank" rel="noopener noreferrer">https://m.ctrip.com/webapp/you/community/detail?articleId=410887128&amp;hidePublishButton=true&amp;hideTitle=true&amp;allianceid=7144873&amp;sid=263483165</a></li>
+        <li><a href="https://m.thepaper.cn/newsDetail_forward_32376323" target="_blank" rel="noopener noreferrer">https://m.thepaper.cn/newsDetail_forward_32376323</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3>官方与政府来源</h3>
+      <ul>
+        <li><a href="https://www.xuancheng.gov.cn/Content/show/1737907.html" target="_blank" rel="noopener noreferrer">https://www.xuancheng.gov.cn/Content/show/1737907.html</a></li>
+        <li><a href="https://www.anji.gov.cn/col/col1229211475/art/2026/art_a6296a8b35714f37a4bcedc987e5d6bd.html" target="_blank" rel="noopener noreferrer">https://www.anji.gov.cn/col/col1229211475/art/2026/art_a6296a8b35714f37a4bcedc987e5d6bd.html</a></li>
+        <li><a href="https://wgly.hangzhou.gov.cn/art/2025/6/11/art_1229505585_58963197.html" target="_blank" rel="noopener noreferrer">https://wgly.hangzhou.gov.cn/art/2025/6/11/art_1229505585_58963197.html</a></li>
+        <li><a href="http://www.nmc.cn/publish/alarm/33052341600000_20261215150829.html" target="_blank" rel="noopener noreferrer">http://www.nmc.cn/publish/alarm/33052341600000_20261215150829.html</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <p class="disclaimer">信息整理于 2026-12-15，票价/管制/预约/开放时间以官方当日公示为准，本页为出行参考非官方公告。</p>
+    <a class="back-link" href="../index.html">← 返回站点索引</a>
+  </footer>
+
+</div>
+</body>
+</html>
