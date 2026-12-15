@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mccree370-svg · 个人导航</title>
-  <meta name="description" content="杭州 · 视频剪辑 / 后期 / 摄影 / 动态设计 / AI 影像。GitHub 与个人站点入口。" />
+  <title>mccree370-svg · 个人站点索引</title>
+  <meta name="description" content="杭州 · 视频剪辑 / 后期 / 摄影 / 动态设计 / AI 影像。个人静态站点合集：光的收藏柜、杭州地铁厕所地图、SB-22 闪光灯速查、环太湖骑行、AI HTML 预览器。" />
   <meta name="theme-color" content="#f2f0e9" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%235c7a68'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='36' font-weight='600' fill='%23f2f0e9' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E" />
   <style>
@@ -53,7 +53,7 @@
       display: flex;
       flex-direction: column;
     }
-    header { text-align: center; margin-bottom: 40px; }
+    header { text-align: center; margin-bottom: 34px; }
     .avatar {
       width: 80px; height: 80px;
       margin: 0 auto 20px;
@@ -88,7 +88,14 @@
       border-radius: 999px;
     }
     .loc .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-    nav.links { margin-top: 4px; }
+    .section-label {
+      margin: 28px 0 12px;
+      font-family: var(--mono);
+      font-size: 12px; letter-spacing: .22em;
+      color: var(--muted);
+    }
+    .section-label:first-of-type { margin-top: 6px; }
+    nav.links { margin-top: 0; }
     .link {
       display: flex; align-items: center; gap: 16px;
       text-decoration: none; color: inherit;
@@ -128,8 +135,9 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: none; }
     }
-    header, nav.links, .note, footer { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+    header, nav.links, .section-label, .note, footer { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
     header { animation-delay: .05s; }
+    .section-label { animation-delay: .10s; }
     nav.links { animation-delay: .15s; }
     .note { animation-delay: .25s; }
     footer { animation-delay: .35s; }
@@ -153,9 +161,68 @@
       <span class="loc"><span class="dot" aria-hidden="true"></span>杭州 · 中国</span>
     </header>
 
-    <nav class="links" aria-label="个人链接">
-      <a class="link" href="https://github.com/mccree370-svg" target="_blank" rel="noopener noreferrer">
+    <p class="section-label">站点 · SITES</p>
+    <nav class="links" aria-label="个人站点">
+      <a class="link" href="film/">
         <span class="idx">01</span>
+        <span class="link-body">
+          <span class="link-title">光的收藏柜</span>
+          <span class="link-desc">胶片相机与样片收藏 · Film Cabinet</span>
+        </span>
+        <span class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
+      <a class="link" href="metro-wc/">
+        <span class="idx">02</span>
+        <span class="link-body">
+          <span class="link-title">杭州地铁厕所地图</span>
+          <span class="link-desc">地铁卫生间分布 · V0.17</span>
+        </span>
+        <span class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
+      <a class="link" href="sb22/">
+        <span class="idx">03</span>
+        <span class="link-body">
+          <span class="link-title">SB-22 闪光灯速查</span>
+          <span class="link-desc">Nikon SB-22 参数速查（无快门选项）</span>
+        </span>
+        <span class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
+      <a class="link" href="taihu-ride/">
+        <span class="idx">04</span>
+        <span class="link-body">
+          <span class="link-title">环太湖骑行</span>
+          <span class="link-desc">顺时针一圈 · 路书</span>
+        </span>
+        <span class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+
+      <a class="link" href="html-preview/">
+        <span class="idx">05</span>
+        <span class="link-body">
+          <span class="link-title">AI HTML 极速预览器</span>
+          <span class="link-desc">粘贴 HTML 即时预览的本地工具</span>
+        </span>
+        <span class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+      </a>
+    </nav>
+
+    <p class="section-label">更多 · ELSEWHERE</p>
+    <nav class="links" aria-label="外部链接">
+      <a class="link" href="https://github.com/mccree370-svg" target="_blank" rel="noopener noreferrer">
+        <span class="idx">06</span>
         <span class="link-body">
           <span class="link-title">GitHub</span>
           <span class="link-desc">代码、项目与开源</span>
@@ -166,7 +233,7 @@
       </a>
 
       <a class="link" href="https://h.lpz.best" target="_blank" rel="noopener noreferrer">
-        <span class="idx">02</span>
+        <span class="idx">07</span>
         <span class="link-body">
           <span class="link-title">个人站点</span>
           <span class="link-desc">h.lpz.best</span>
@@ -177,7 +244,7 @@
       </a>
     </nav>
 
-    <p class="note">摄影作品、项目与联系方式整理中，稍后更新。</p>
+    <p class="note">更多项目与摄影作品持续整理中。</p>
 
     <footer>
       © 2026 mccree370-svg · 由 <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a> 托管

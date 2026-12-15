@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>SB‑22 闪光灯速查</title>
+<style>
+:root{color-scheme:dark;--bg:#171811;--panel:#22231b;--ink:#f8f6e8;--muted:#c3c4ad;--edge:#484b37;--lime:#dfef8f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:35rem;margin:auto;padding:1.35rem 1rem 2rem}header{padding:.4rem 0 1rem}.eyebrow{margin:0;color:var(--lime);font:700 .82rem/1.4 ui-monospace,monospace;letter-spacing:.14em}h1,h2,p{margin:0}h1{font-size:clamp(1.9rem,8vw,2.75rem);letter-spacing:-.04em}h2{font-size:1.05rem;margin-bottom:.7rem}.hero{background:var(--lime);color:#202615;border-radius:1.05rem;padding:1rem 1.15rem 1.17rem}.hero-label{font-weight:700;font-size:.88rem}.value{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin:.05rem 0 .2rem}.aperture{font-size:clamp(2.7rem,11vw,4.5rem);font-weight:850;line-height:1.14;letter-spacing:-.05em}.mode{border:1px solid #56632d;border-radius:2rem;font-size:1rem;font-weight:750;padding:.12rem .62rem}.hero p{font-size:.94rem}.panel{margin-top:.8rem;background:var(--panel);border:1px solid var(--edge);border-radius:1rem;padding:.85rem 1rem}fieldset{border:0;padding:0;margin:0;min-width:0}legend,label{font-size:.9rem;font-weight:650}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.inputs div{min-width:0}select,input,button{font:inherit;border:1px solid #666a50;background:#151610;color:var(--ink);border-radius:.55rem;min-height:44px}select,input{width:100%;padding:.42rem .55rem;margin-top:.25rem}select{appearance:none;padding-right:1.7rem;background:#151610 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23dfef8f' stroke-width='1.6'/%3E%3C/svg%3E") right .65rem center no-repeat}.presets{display:flex;gap:.38rem;flex-wrap:wrap;margin:.55rem 0 .7rem}button{padding:.3rem .55rem;cursor:pointer}button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}:focus-visible{outline:2px solid #fff;outline-offset:2px}.options{display:grid;gap:.3rem}.row{display:grid;grid-template-columns:2.8rem 1fr auto;gap:.4rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--edge)}.row strong{font-variant-numeric:tabular-nums}.range,.small,footer{font-size:.88rem;color:var(--muted)}.range{text-align:right}.status{font-size:.8rem;color:var(--muted);white-space:nowrap}.status[data-ok=true]{color:var(--lime)}summary{cursor:pointer;min-height:32px}footer{margin-top:.85rem}a{color:var(--lime)}[hidden]{display:none!important}
+</style></head><body><main>
+<header><p class="eyebrow">NIKON FE / SPEEDLIGHT SB‑22</p><h1>闪光灯速查</h1></header>
+<section class="hero" aria-live="polite" aria-atomic="true">
+<div class="hero-label" id="headline">推荐设置</div><div class="value"><strong class="aperture" id="aperture">f/8</strong><span class="mode" id="mode">A2 档</span></div>
+<p id="instruction">灯拨到 A2，镜头拧到 f/8。</p>
+</section>
+<form class="panel" id="settings" aria-label="拍摄参数"><h2>拍摄参数</h2><div class="inputs">
+<div><label for="iso">胶卷 ISO</label><select id="iso"><option>25</option><option>50</option><option>100</option><option>200</option><option selected>400</option><option>800</option><option>1600</option></select></div>
+<div><label for="distance">灯到人物距离（米）</label><input id="distance" type="number" step="any" min="0.01" value="1" inputmode="decimal"></div>
+</div>
+<div class="presets" role="group" aria-label="常用距离"><button type="button" data-distance=".7">0.7 米</button><button type="button" data-distance="1" aria-pressed="true">1 米</button><button type="button" data-distance="1.5">1.5 米</button><button type="button" data-distance="3">3 米</button><button type="button" data-distance="5">5 米</button></div>
+<label for="head">灯头设置</label><select id="head"><option value="normal">正面直闪 · 不加广角片</option><option value="wide">正面直闪 · 加原厂广角片</option></select></form>
+<section class="panel" aria-labelledby="compare"><h2 id="compare">两个自动档怎么选</h2><div class="options" id="ranges"></div><p class="small">ISO 改变时，光圈跟着变；同一档的有效距离不变。</p></section>
+<details class="panel"><summary>实拍提示</summary><p class="small">闪光灯用 A1 或 A2，不用 TTL。灯背后的 ISO 刻度是用来读光圈的，实际还要拨档、调镜头。此表不适用于跳闪。用 A1 或 A2 时，不要遮住灯前的感光窗。</p></details>
+<noscript><p>此预览不运行脚本。请下载 HTML 并在浏览器中打开。</p></noscript>
+<footer>数据来源：<a href="https://cdn-10.nikon-cdn.com/pdf/manuals/archive/SB-22.pdf#page=25">尼康 SB‑22 原厂说明书</a>（自动档距离与光圈）</footer>
+</main><script>
+'use strict';
+const modes={
+ normal:{A2:[.8,6.2],A1:[.6,3.1]},
+ wide:{A2:[.6,4.4],A1:[.6,2.2]}
+};
+const stops={25:'2',50:'2.8',100:'4',200:'5.6',400:'8',800:'11',1600:'16'};
+const a1Stops={25:'4',50:'5.6',100:'8',200:'11',400:'16',800:'22',1600:'32'};
+function calculate(iso,d,head) {
+ const valid=Number.isFinite(d)&&d>0;
+ const rows=['A2','A1'].map(mode=>{
+  const [min,max]=modes[head][mode];
+  return {mode,min,max,f:'f/'+(mode==='A2'?stops[iso]:a1Stops[iso]),ok:valid&&d>=min&&d<=max};
+ });
+ return {valid,rows,pick:rows.find(row=>row.ok)};
+}
+const $=id=>document.getElementById(id);
+const presets=[...document.querySelectorAll('[data-distance]')];
+function render() {
+ const d=$('distance').valueAsNumber;
+ const {valid,rows,pick}=calculate(Number($('iso').value),d,$('head').value);
+ $('headline').textContent=pick?'推荐设置':valid?'当前距离不在自动档范围内':'输入拍摄距离';
+ $('aperture').textContent=pick?pick.f:'—';
+ $('mode').hidden=!pick;
+ $('mode').textContent=pick?pick.mode+' 档':'';
+ $('instruction').textContent=pick?'灯拨到 '+pick.mode+'，镜头拧到 '+pick.f+'。':
+ !valid?'请输入大于 0 的距离（米）。':d<rows[1].min?'离得太近。往后退到至少 '+rows[1].min+' 米再试。':'距离太远。往前走到 '+rows[0].max+' 米以内再试。';
+ $('ranges').replaceChildren(...rows.map(row=>{
+  const el=document.createElement('div');el.className='row';
+  const name=document.createElement('strong');name.textContent=row.mode;
+  const f=document.createElement('strong');f.textContent=row.f;
+  const right=document.createElement('span');right.className='range';right.textContent=row.min+'–'+row.max+' 米 ';
+  const s=document.createElement('span');s.className='status';s.dataset.ok=String(row.ok);
+  s.textContent=valid?(row.ok?'可用':'超出范围'):'';
+  right.append(s);el.append(name,f,right);return el;
+ }));
+ presets.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.distance)===d)));
+}
+$('settings').addEventListener('submit',e=>e.preventDefault());
+for(const id of ['iso','distance','head']){$(id).addEventListener('input',render);$(id).addEventListener('change',render);}
+presets.forEach(b=>b.addEventListener('click',()=>{$('distance').value=Number(b.dataset.distance);render();}));
+render();
+</script></body></html>
